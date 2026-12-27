@@ -29,6 +29,8 @@ The `etat` mode at t = 0, 5, 10, 15:
 
 ## Usage
 
+**Download:** [latest release](https://github.com/glime32/pendule-chaos/releases/latest), built for Linux x86-64.
+
 Mode and option names are French: `bascule` = flip, `etat` = state, `--taille` = size, `--largeur` = width, `--verifier` = check.
 
 ```sh
