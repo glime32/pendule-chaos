@@ -37,7 +37,7 @@ mkdir "$w"
 (cd "$src" && "$ZIG" cc -target x86_64-windows-gnu -mcpu=x86_64 $flags -o "$w/pendule.exe" pendule.c -lpthread)
 cp "$src/LICENSE" "$src/README.md" "$src/README.fr.md" "$w/"
 { printf 'This program contains the mingw-w64 runtime and winpthreads.\n\n'; cat "$libc/mingw/COPYING"
-  if [ -f "$libc/mingw/winpthreads/COPYING" ]; then cat "$libc/mingw/winpthreads/COPYING"; fi; } > "$w/LICENSES-THIRD-PARTY.txt"
+  sed '/^\*\//q' "$libc/mingw/winpthreads/thread.c"; } > "$w/LICENSES-THIRD-PARTY.txt"
 (cd "$w" && python3 -I -c 'import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "w") as z:
     for name in sys.argv[2:]:
