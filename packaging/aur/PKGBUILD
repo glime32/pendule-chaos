@@ -8,7 +8,7 @@ url='https://github.com/glime32/pendule-chaos'
 license=('MIT')
 depends=('glibc')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('0')
+sha256sums=('1772162a5ed49975fa1a7163b2adc56fc30dd47680c112a14b3584525bd7ff99')
 
 build() {
     cd "$pkgname-$pkgver"

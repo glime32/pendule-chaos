@@ -1,0 +1,13 @@
+pkgbase = pendule-chaos
+	pkgdesc = Chaos maps of the double pendulum, one pendulum per pixel
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/glime32/pendule-chaos
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	source = https://github.com/glime32/pendule-chaos/releases/download/v1.1.0/pendule-chaos-1.1.0.tar.gz
+	sha256sums = 1772162a5ed49975fa1a7163b2adc56fc30dd47680c112a14b3584525bd7ff99
+
+pkgname = pendule-chaos

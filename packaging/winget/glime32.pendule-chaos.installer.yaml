@@ -8,6 +8,6 @@ NestedInstallerFiles:
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/glime32/pendule-chaos/releases/download/v1.1.0/pendule-chaos-1.1.0-windows-x86_64.zip
-  InstallerSha256: 0
+  InstallerSha256: 07AC95CB30598FE07EA9C6BEEAC40E0B81B8970E7AB087F5141B256EAC7806EF
 ManifestType: installer
 ManifestVersion: 1.10.0

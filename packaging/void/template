@@ -9,7 +9,7 @@ maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
 license="MIT"
 homepage="https://github.com/glime32/pendule-chaos"
 distfiles="https://github.com/glime32/pendule-chaos/releases/download/v${version}/pendule-chaos-${version}.tar.gz"
-checksum=0
+checksum=1772162a5ed49975fa1a7163b2adc56fc30dd47680c112a14b3584525bd7ff99
 
 post_install() {
 	vlicense LICENSE
