@@ -1,0 +1,16 @@
+PackageIdentifier: glime32.pendule-chaos
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: glime32
+PublisherUrl: https://github.com/glime32
+PackageName: pendule-chaos
+PackageUrl: https://github.com/glime32/pendule-chaos
+License: MIT
+LicenseUrl: https://github.com/glime32/pendule-chaos/blob/main/LICENSE
+ShortDescription: Chaos maps of the double pendulum, one pendulum per pixel
+Tags:
+- chaos
+- physics
+- simulation
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

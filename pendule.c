@@ -23,6 +23,12 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <direct.h>
+#include <windows.h>
+#endif
+
+#define VERSION "1.1.0"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -235,6 +241,24 @@ static void *ouvrier(void *arg) {
     return NULL;
 }
 
+static int coeurs(void) {
+#ifdef _WIN32
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    return (int)si.dwNumberOfProcessors;
+#else
+    return (int)sysconf(_SC_NPROCESSORS_ONLN);
+#endif
+}
+
+static void dossier(const char *chemin) {
+#ifdef _WIN32
+    _mkdir(chemin);
+#else
+    mkdir(chemin, 0755);
+#endif
+}
+
 static double maintenant(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
@@ -266,13 +290,17 @@ static void aide(void) {
          "  --video DOSSIER  (mode etat) une image par instant, pour en faire un film\n"
          "  --images N       nombre d'images du film (défaut 120)\n"
          "  --fils N         nombre de threads (défaut : tous les cœurs)\n"
-         "  --verifier θ1 θ2 juste mesurer la dérive d'énergie d'un pendule\n");
+         "  --verifier θ1 θ2 juste mesurer la dérive d'énergie d'un pendule\n"
+         "  --version        afficher la version\n");
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     Travail T = {.mode = BASCULE, .w = 600, .h = 600, .images = 1, .cx = 0, .cy = 0, .largeur = 2 * M_PI, .dt = 0.01, .tmax = -1};
     const char *sortie = NULL, *video = NULL;
-    int fils = (int)sysconf(_SC_NPROCESSORS_ONLN), images_video = 120, verif = 0;
+    int fils = coeurs(), images_video = 120, verif = 0;
     double v1 = 0, v2 = 0;
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
@@ -292,6 +320,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--fils")) { BESOIN(1); fils = atoi(argv[++i]); }
         else if (!strcmp(a, "--verifier")) { BESOIN(2); verif = 1; v1 = atof(argv[++i]); v2 = atof(argv[++i]); }
         else if (!strcmp(a, "-h") || !strcmp(a, "--aide")) { aide(); return 0; }
+        else if (!strcmp(a, "-V") || !strcmp(a, "--version")) { puts("pendule " VERSION); return 0; }
         else { fprintf(stderr, "option inconnue : %s (voir --aide)\n", a); return 1; }
     }
     if (verif) {
@@ -316,7 +345,7 @@ int main(int argc, char **argv) {
 
     crc_init();
     if (video) {
-        mkdir(video, 0755);
+        dossier(video);
         char chemin[4096];
         for (int k = 0; k < T.images; k++) {
             snprintf(chemin, sizeof chemin, "%s/%04d.png", video, k);

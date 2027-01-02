@@ -1,0 +1,21 @@
+{
+    "version": "1.1.0",
+    "description": "Chaos maps of the double pendulum, one pendulum per pixel",
+    "homepage": "https://github.com/glime32/pendule-chaos",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/glime32/pendule-chaos/releases/download/v1.1.0/pendule-chaos-1.1.0-windows-x86_64.zip",
+            "hash": "0"
+        }
+    },
+    "bin": "pendule.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/glime32/pendule-chaos/releases/download/v$version/pendule-chaos-$version-windows-x86_64.zip"
+            }
+        }
+    }
+}

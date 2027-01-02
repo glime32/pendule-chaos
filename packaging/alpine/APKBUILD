@@ -1,0 +1,27 @@
+# Contributor: glime32 <205535516+glime32@users.noreply.github.com>
+# Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+pkgname=pendule-chaos
+pkgver=1.1.0
+pkgrel=0
+pkgdesc="Chaos maps of the double pendulum, one pendulum per pixel"
+url="https://github.com/glime32/pendule-chaos"
+arch="all"
+license="MIT"
+source="$pkgname-$pkgver.tar.gz::https://github.com/glime32/pendule-chaos/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
+
+build() {
+	make CFLAGS="$CFLAGS -std=c11"
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" PREFIX=/usr install
+	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+
+sha512sums="
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  pendule-chaos-1.1.0.tar.gz
+"

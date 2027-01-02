@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>pendule-chaos</id>
+    <version>1.1.0</version>
+    <title>pendule-chaos</title>
+    <authors>glime32</authors>
+    <owners>glime32</owners>
+    <projectUrl>https://github.com/glime32/pendule-chaos</projectUrl>
+    <projectSourceUrl>https://github.com/glime32/pendule-chaos</projectSourceUrl>
+    <licenseUrl>https://github.com/glime32/pendule-chaos/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Chaos maps of the double pendulum, one pendulum per pixel</summary>
+    <description>Each pixel is a double pendulum released at rest. pendule integrates all of them and draws how soon they flip, how fast they drift apart, or where they are after a given time.</description>
+    <tags>chaos physics simulation cli</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

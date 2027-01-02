@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pendule-chaos
+Comment=Chaos maps of the double pendulum
+Exec=pendule
+Icon=pendule-chaos
+Categories=Science;Physics;
+Terminal=true

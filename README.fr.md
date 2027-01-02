@@ -29,7 +29,7 @@ Zoom sur la frontière (`--centre 1.9 2.4 --largeur 0.8`) : la structure continu
 
 ## Utilisation
 
-**Télécharger :** [dernière version](https://github.com/glime32/pendule-chaos/releases/latest), déjà compilé pour Linux x86-64.
+**Télécharger :** [dernière version](https://github.com/glime32/pendule-chaos/releases/latest), déjà compilé pour Linux (x86-64, ARM64) et Windows (x86-64). Nouveautés : [CHANGELOG](CHANGELOG.fr.md).
 
 ```sh
 make

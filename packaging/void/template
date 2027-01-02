@@ -1,0 +1,16 @@
+# Template file for 'pendule-chaos'
+pkgname=pendule-chaos
+version=1.1.0
+revision=1
+build_style=gnu-makefile
+make_install_args="PREFIX=/usr"
+short_desc="Chaos maps of the double pendulum, one pendulum per pixel"
+maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
+license="MIT"
+homepage="https://github.com/glime32/pendule-chaos"
+distfiles="https://github.com/glime32/pendule-chaos/releases/download/v${version}/pendule-chaos-${version}.tar.gz"
+checksum=0
+
+post_install() {
+	vlicense LICENSE
+}

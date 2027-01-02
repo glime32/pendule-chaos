@@ -1,0 +1,15 @@
+Source: pendule-chaos
+Section: science
+Priority: optional
+Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/glime32/pendule-chaos
+
+Package: pendule-chaos
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Chaos maps of the double pendulum, one pendulum per pixel
+ Each pixel is a double pendulum released at rest. The program integrates all
+ of them and draws how soon they flip, how fast they drift apart, or where
+ they are after a given time.
